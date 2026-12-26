@@ -126,6 +126,14 @@ func GetModeImpl(m cli.Mode) cli.Verb {
 		return NewCLIArgumentsTabsBase()
 	case cli.ModeTabsList:
 		return NewCLIArgumentsTabsList()
+	case cli.ModeTabsSend:
+		return NewCLIArgumentsTabsSend()
+	case cli.ModeTabsReceive:
+		return NewCLIArgumentsTabsReceive()
+	case cli.ModeTabsClose:
+		return NewCLIArgumentsTabsClose()
+	case cli.ModeDevices:
+		return NewCLIArgumentsDevices()
 
 	default:
 		panic("Unknown Mode: " + m)

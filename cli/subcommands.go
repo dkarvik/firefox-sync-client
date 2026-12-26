@@ -42,6 +42,10 @@ const (
 	ModeHistoryDelete            Mode = "history delete"
 	ModeTabsBase                 Mode = "tabs"
 	ModeTabsList                 Mode = "tabs list"
+	ModeTabsSend                 Mode = "tabs send"
+	ModeTabsReceive              Mode = "tabs receive"
+	ModeTabsClose                Mode = "tabs close"
+	ModeDevices                  Mode = "devices"
 )
 
 var ModesBase = []Mode{
@@ -59,6 +63,7 @@ var ModesBase = []Mode{
 	ModeRecordsCreate,
 	ModeRecordsUpdate,
 	ModeMetaGet,
+	ModeDevices,
 
 	ModeVersion,
 	ModeHelp,
@@ -93,6 +98,9 @@ var ModesSpecial = []Mode{
 
 	ModeTabsBase,
 	ModeTabsList,
+	ModeTabsSend,
+	ModeTabsReceive,
+	ModeTabsClose,
 }
 
 type Verb interface {
