@@ -65,8 +65,8 @@ func calcHawkAuth(requestMethod string, requestURI string, body string, contentT
 	}
 	if strings.Contains(uhost, ":") {
 		_v := uhost
-		uhost = _v[0:strings.Index(_v, "=")]
-		uport = _v[strings.Index(_v, "=")+1:]
+		uhost = _v[0:strings.Index(_v, ":")]
+		uport = _v[strings.Index(_v, ":")+1:]
 	}
 
 	rpath := requrl.EscapedPath()
