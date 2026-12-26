@@ -155,6 +155,9 @@ func (f FxAClient) makeLoginRequest(ctx *cli.FFSContext, email string, password 
 		AuthPW: hex.EncodeToString(authPW), //lowercase
 		Reason: "login",
 	}
+	if is120Retry {
+		body.OriginalLoginEmail = email
+	}
 
 	bytesBody, err := json.Marshal(body)
 	if err != nil {
@@ -1235,6 +1238,14 @@ func (f FxAClient) internalRequest(ctx *cli.FFSContext, auth func(method string,
 func (f FxAClient) doRequestWithRetries(ctx *cli.FFSContext, req *http.Request, try int) (*http.Response, error) {
 
 	ctx.PrintVerbose(fmt.Sprintf("Start HTTP call to %s [[ try %d ]]", req.URL.String(), try))
+
+	if try > 1 && req.GetBody != nil {
+		body, err := req.GetBody()
+		if err != nil {
+			return nil, errorx.Decorate(err, "failed to rewind request body")
+		}
+		req.Body = body
+	}
 
 	resp, err := f.client.Do(req)
 	if err != nil {

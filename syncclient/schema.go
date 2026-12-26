@@ -1,9 +1,10 @@
 package syncclient
 
 type loginRequestSchema struct {
-	Email  string `json:"email"`
-	AuthPW string `json:"authPW"`
-	Reason string `json:"reason"`
+	Email              string `json:"email"`
+	AuthPW             string `json:"authPW"`
+	Reason             string `json:"reason"`
+	OriginalLoginEmail string `json:"originalLoginEmail,omitempty"`
 }
 
 type loginResponseSchema struct {
